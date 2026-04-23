@@ -7,11 +7,11 @@
  * @return {string}
  */
 export const getIconColor = (color, index, defaultColor) => {
-  return color
-    ? (
-      typeof color === 'string'
-        ? color
-        : color[index] || defaultColor
-    )
-    : defaultColor;
+  if (!color) return defaultColor;
+
+  if (typeof color === 'string') {
+    return index === 0 ? color : defaultColor;
+  }
+
+  return color[index] || defaultColor;
 };
